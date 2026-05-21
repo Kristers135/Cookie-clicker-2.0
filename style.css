@@ -1,0 +1,170 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #fff;
+
+    background: linear-gradient(
+        270deg,
+        #2b1b0f,
+        #3a2415,
+        #1a1208,
+        #4a2f1b
+    );
+    background-size: 800% 800%;
+
+    animation: bgMove 15s ease infinite;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+body::before {
+    content: "";
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+
+    background: radial-gradient(circle, rgba(255,200,120,0.1), transparent 65%);
+    
+    animation: floatLight 20s linear infinite;
+    pointer-events: none;
+}
+@keyframes floatLight {
+    0% { transform: translate(0, 0); }
+    50% { transform: translate(50px, 30px); }
+    100% { transform: translate(0, 0); }
+}
+body::after {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+
+    background-image: radial-gradient(#5a3a1a 2px, transparent 2px);
+    background-size: 50px 50px;
+
+    opacity: 0.3;
+
+    animation: crumbs 25s linear infinite;
+    pointer-events: none;
+}
+@keyframes crumbs {
+    0% { background-position: 0 0; }
+    100% { background-position: 200px 200px; }
+}
+
+/* COOKIE */
+.cookie {
+    width: 150px;
+    cursor: pointer;
+    margin: 20px;
+    transition: transform 0.2s;
+}
+
+.cookie:active {
+    transform: scale(0.9);
+
+}
+.cookie {
+    width: 150px;
+    margin: 20px;
+    cursor: pointer;
+   
+    
+    filter: drop-shadow(0 0 10px rgba(255, 180, 80, 0.4));
+}
+
+.cookie:hover {
+    filter: drop-shadow(0 0 20px rgba(255, 200, 120, 0.7));
+}
+
+/* SHOP */
+#shop {
+    margin-top: 20px;
+    padding: 15px;
+    background: #3a3a3a;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 220px;
+    text-align: center;
+    box-shadow: inset 0 0 10px #000;
+    #shop {
+    margin-top: 20px;
+    padding: 15px;
+    width: 240px;
+
+    background: linear-gradient(145deg, #3b2a1a, #2a1b0f);
+    border-radius: 14px;
+
+    box-shadow:
+        0 10px 25px rgba(0,0,0,0.6),
+        inset 0 0 10px rgba(255,255,255,0.05);
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+    align-items: center;
+    
+}
+}
+
+#shop h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+/* 🔥 TEKSTURĒTAS POGAS */
+#shop button {
+    width: 100%;
+    padding: 10px;
+    font-size: 14px;
+    font-weight: bold;
+
+    color: #fff;
+    cursor: pointer;
+
+    border: 2px solid #3a2412;
+    border-radius: 8px;
+
+    background: linear-gradient(145deg, #8b5a2b, #5a3a1a);
+
+    box-shadow: 
+        0 4px #2a1a0d,
+        inset 0 2px 2px rgba(255,255,255,0.2);
+
+    transition: all 0.2s ease;
+}
+
+/* HOVER */
+#shop button:hover {
+    background: linear-gradient(145deg, #a86b35, #6b4320);
+}
+
+/* CLICK */
+#shop button:active {
+    transform: translateY(3px);
+    box-shadow: 
+        0 1px #2a1a0d,
+        inset 0 2px 3px rgba(0,0,0,0.4);
+}
+
+/* ❌ DISABLED */
+#shop button:disabled {
+    background: #444;
+    color: #aaa;
+    cursor: not-allowed;
+    box-shadow: 0 2px #222;
+}
+
